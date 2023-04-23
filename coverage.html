@@ -55,7 +55,7 @@
 			<div id="nav">
 				<select id="files">
 				
-				<option value="file0">github.com/atilsensalduz/mf-sre/service/exporter/main.go (60.0%)</option>
+				<option value="file0">github.com/atilsensalduz/mf-sre/service/exporter/main.go (80.0%)</option>
 				
 				</select>
 			</div>
@@ -103,12 +103,12 @@ func getMetrics(url string) (metrics, error) <span class="cov8" title="1">{
         }</span>
 
         <span class="cov8" title="1">res, err := client.Do(req)
-        if err != nil </span><span class="cov0" title="0">{
+        if err != nil </span><span class="cov8" title="1">{
                 return metrics{}, errors.New("failed to send GET request")
         }</span>
         <span class="cov8" title="1">defer res.Body.Close()
 
-        if res.StatusCode != http.StatusOK </span><span class="cov0" title="0">{
+        if res.StatusCode != http.StatusOK </span><span class="cov8" title="1">{
                 return metrics{}, fmt.Errorf("invalid response status code %d", res.StatusCode)
         }</span>
 
@@ -118,7 +118,7 @@ func getMetrics(url string) (metrics, error) <span class="cov8" title="1">{
         }</span>
 
         <span class="cov8" title="1">var m metrics
-        if err := json.Unmarshal(body, &amp;m); err != nil </span><span class="cov0" title="0">{
+        if err := json.Unmarshal(body, &amp;m); err != nil </span><span class="cov8" title="1">{
                 return metrics{}, errors.New("failed to unmarshal response body")
         }</span>
 
@@ -130,7 +130,7 @@ func recordMetrics() <span class="cov8" title="1">{
         for </span><span class="cov8" title="1">{
                 // Get the metrics from the external service
                 m, err := getMetrics(os.Getenv("MAIN_APP_URL") + "/metrics")
-                if err != nil </span><span class="cov0" title="0">{
+                if err != nil </span><span class="cov8" title="1">{
                         // If there was an error getting the metrics, print the error and wait for 2 seconds before trying again
                         fmt.Println(err)
                         time.Sleep(2 * time.Second)
